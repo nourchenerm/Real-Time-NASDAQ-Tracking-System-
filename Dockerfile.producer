@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+WORKDIR /opt/scripts
+
+# Installer les dépendances système
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copier et installer les requirements
+COPY scripts/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+CMD ["python", "producer_nasdaq.py"]
